@@ -1,0 +1,34 @@
+name: Python CI Pipeline
+on:
+push:
+  branches:
+    - main
+    - master
+pull_request:
+  branches:
+    - main
+    - master
+workflow_dispatch:
+job:
+  build:
+    name: Build and Test for Python validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: show python version
+        run: python --version
+      - name: validate python code
+        run: |
+          python -m py_compile recharge.py
+          python -m py_compile login.py
+      - name: Run tests
+        run: |
+          python recharge.py
+          python login.py
+      - name: print test results
+        run: echo "Tests completed successfully!"
