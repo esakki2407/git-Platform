@@ -1,0 +1,43 @@
+name: python-ci
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build and Test for Python validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: show python version
+        run: python --version      
+      - name: Debug repository files
+        run: |
+          echo "Current directory:"
+          pwd
+          echo "Current branch:"
+          git branch --show-current
+          echo "Files in repository:"
+          ls -la
+          echo "Search for recharge.py:"
+          find . -name "recharge.py"
+      - name: validate python code
+        run: |
+          python -m py_compile recharge.py
+          python -m py_compile login.py
+      - name: Run tests
+        run: |
+          python recharge.py
+          python login.py
+      - name: print test results
+        run: echo "Tests completed successfully!"
