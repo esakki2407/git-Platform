@@ -20,7 +20,17 @@ jobs:
         with:
           python-version: '3.11'
       - name: show python version
-        run: python --version
+        run: python --version      
+      - name: Debug repository files
+        run: |
+          echo "Current directory:"
+          pwd
+          echo "Current branch:"
+          git branch --show-current
+          echo "Files in repository:"
+          ls -la
+          echo "Search for recharge.py:"
+          find . -name "recharge.py"
       - name: validate python code
         run: |
           python -m py_compile recharge.py
